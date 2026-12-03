@@ -1,0 +1,63 @@
+{
+  "name": "HemaZoom",
+  "description": "Released configuration of the HemaZoom model (seed 42).",
+  "preprocess": {
+    "orientation": "LPS",
+    "plane_offsets_mm": [5.0, 0.0, -5.0],
+    "in_plane_spacing_mm": 0.5,
+    "field_of_view_px": 192,
+    "sampling_margin_px": 8,
+    "output_size": 224,
+    "windows_hu": [[0, 80], [-20, 180], [-150, 230]],
+    "lesion_rim_mm": 3.0,
+    "mask_outside_hematoma": false,
+    "row_flip_case_ids": []
+  },
+  "model": {
+    "architecture": "densenet161",
+    "pretrained": "imagenet"
+  },
+  "train": {
+    "seed": 42,
+    "fold_seed_stride": 1000,
+    "epoch_seed_stride": 10000,
+    "max_epochs": 20,
+    "micro_patients": 4,
+    "effective_patients": 16,
+    "eval_patients": 4,
+    "num_workers": 2,
+    "lr": 0.0001,
+    "weight_decay": 0.03,
+    "label_smoothing": 0.05,
+    "grad_clip": 1.0,
+    "precision": "bf16",
+    "warmup_start_factor": 0.001,
+    "cosine_floor": 0.01,
+    "ema_decay": 0.99,
+    "augmentation": {"hflip_p": 0.5, "rotate_deg": 10.0, "translate": [0.05, 0.05]}
+  },
+  "folds": {
+    "n_splits": 5,
+    "seed": 2026101101,
+    "inner_validation_fraction": 0.2
+  },
+  "evaluation": {
+    "cv_bootstrap": {"n": 2000, "seed": 20261113, "strata": "fold x outcome"},
+    "volume_strata_ml": [15, 30],
+    "volume_strata_bootstrap": {"n": 2000, "seed": 20261117},
+    "external_bootstrap": {"n": 5000, "seed": 20261113, "strata": "none"},
+    "dca_thresholds": {"start": 0.05, "stop": 0.30, "step": 0.01},
+    "volume_conditional": {
+      "log_volume_thresholds": [0.10, 0.05],
+      "cv_bootstrap": {"n": 2000, "seed": 20261119, "strata": "fold x outcome"},
+      "external_bootstrap": {"n": 5000, "seed": 20261113, "strata": "none"},
+      "tertiles": 3
+    }
+  },
+  "cam": {
+    "cell_px": 32,
+    "mismatch_partners": 5,
+    "bootstrap": {"n": 1000, "seed": 20261114},
+    "decomposition_tolerance": 0.01
+  }
+}

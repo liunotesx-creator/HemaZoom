@@ -1,0 +1,4 @@
+# Optional packages for natural cubic spline logistic regression (evaluation.volume_conditional --spline).
+# Versions match the supplementary statistical analysis environment described in the manuscript.
+statsmodels==0.14.2
+patsy==0.5.6
